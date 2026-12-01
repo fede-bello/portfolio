@@ -91,6 +91,25 @@ const ventureEntries: ReadonlyArray<ProjectEntry> = [
 
 const personalEntries: ReadonlyArray<ProjectEntry> = [
   {
+    slug: "mva-stages",
+    title: "MVA Stages",
+    type: "personal",
+    timestamp: "2026",
+    summary: {
+      en: "A filterable board of research internship offers for students of the MVA.",
+      es: "Un tablero con filtros de ofertas de pasantías de investigación para estudiantes del MVA.",
+      fr: "Un tableau filtrable d'offres de stages de recherche pour les étudiants du MVA.",
+    },
+    description: {
+      en: "An open board that gathers research internship offers from company portals, research institutes, job boards and the MVA's own list, plus the ones students add. Periodic sweeps run by LLM agents find, check and deduplicate offers, and every entry links to its original posting. A static React app backed by Supabase, with row level security. It is not an official ENS Paris-Saclay or MVA service.",
+      es: "Un tablero abierto que reúne ofertas de pasantías de investigación de portales de empresas, institutos, bolsas de trabajo y la lista del propio MVA, más las que suman los estudiantes. Barridos periódicos hechos por agentes LLM buscan, verifican y deduplican las ofertas, y cada una enlaza a su publicación original. Es una aplicación estática en React sobre Supabase, con row level security. No es un servicio oficial de la ENS Paris-Saclay ni del MVA.",
+      fr: "Un tableau ouvert qui rassemble des offres de stages de recherche issues de sites d'entreprises, d'instituts, de plateformes d'emploi et de la liste du MVA, ainsi que celles ajoutées par les étudiants. Des recherches périodiques menées par des agents LLM trouvent, vérifient et dédoublonnent les offres, et chaque entrée renvoie à son annonce d'origine. Une application React statique adossée à Supabase, avec row level security. Ce n'est pas un service officiel de l'ENS Paris-Saclay ni du MVA.",
+    },
+    tags: ["LLM Agents", "React", "TypeScript", "Supabase", "Python"],
+    siteUrl: "https://mva-stages.vercel.app/",
+    repoUrl: "https://github.com/fede-bello/mva-stages",
+  },
+  {
     slug: "the-abstract",
     title: "The Abstract",
     type: "personal",
