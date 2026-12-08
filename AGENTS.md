@@ -1,4 +1,4 @@
-# Portfolio Project - AGENT.md
+# Portfolio Project - AGENTS.md
 
 > [!IMPORTANT]
 > This file is the **SINGLE SOURCE OF TRUTH** for this project's coding standards, architecture, and agent behavior.
@@ -17,18 +17,19 @@ This is a personal portfolio website built with a modern React stack. It is a st
 - **Animations**: `framer-motion`
 - **Routing**: `react-router-dom`
 - **Utilities**: `clsx` for class merging
-- **Deployment**: Static build (`vite build`)
+- **Deployment**: Static prerendered site on Vercel. `npm run build` runs `tsc -b`, the client `vite build`, an SSR build of `src/entry-server.tsx` into `dist-server/`, then `scripts/prerender.mjs` to write every page
 
 ## 2. Architecture & Directory Structure
 
 ### Directory Map
 
-- `src/components/`: **Presentational only**. Reusable UI elements (e.g., `Button`, `Card`) and distinct feature blocks.
-- `src/pages/`: Route-level components. Maps to routes defined in `main.tsx` or router config.
+- `src/components/`: **Presentational only**. Reusable UI elements (e.g., `Panel`, `TechBadge`) and distinct feature blocks.
+- `src/pages/`: Route-level components. Routes are defined in `src/routes.tsx`.
 - `src/layouts/`: Wrapper components like `AppLayout` providing common structure (Navbar, Footer).
 - `src/hooks/`: **Business logic**. Custom hooks (e.g., `useTheme`) to keep components clean.
 - `src/types/`: Shared TypeScript interfaces. Separate by domain (e.g., `projects.ts`, `experience.ts`).
-- `src/data/` (or via feature folders like `src/experience/data.ts`): **Static Content**. All portfolio data resides here.
+- `src/experience/data.ts`, `src/projects/data.ts`, `src/publications/data.ts`: **Static Content**. All portfolio data resides in these feature folders.
+- `src/seo/`: Structured data (`structured-data.ts`).
 - `src/i18n/`: **Internationalization**. Language config and URL helpers (`config.ts`), UI strings (`ui.ts`), page meta (`meta.ts`), date formatting (`dates.ts`).
 - `src/styles/`: Global styles (`globals.css`) and Tailwind setup.
 
@@ -36,11 +37,10 @@ This is a personal portfolio website built with a modern React stack. It is a st
 
 - **i18n (EN/ES/FR)**: The language lives in the URL: English at the root (`/projects`), Spanish and French under a prefix (`/es/projects`, `/fr/projects`). Routes are defined once in `src/routes.tsx` and shared by the browser router and the SSR prerender. Components get `{ lang, t, to }` from `useI18n()`; always build internal links with `to(path)` so the language is kept. UI text goes in `src/i18n/ui.ts` (all three languages); translatable content in `data.ts` files uses `Localized` fields and is read through `getX(lang)` getters. Page titles/descriptions live in `src/i18n/meta.ts`, which `scripts/prerender.mjs` also uses to generate every page, hreflang tags and `sitemap.xml`.
 
-- **Feature-based Data**: Data is often co-located or organized by feature (e.g., `src/experience/data.ts`).
 - **Type Centralization**: Types are centralized in `src/types/` for reuse across components and data files.
 - **Layouts**: Pages should be wrapped in `AppLayout` or similar layout components to ensure consistent navigation and theming.
 
-## 3. Coding Standards (Migrated from .cursor/rules)
+## 3. Coding Standards
 
 ### General React
 
@@ -75,12 +75,12 @@ This is a personal portfolio website built with a modern React stack. It is a st
 
 ### Imports
 
-- **Absolute Imports**: Use `@/` alias for `src/` (e.g., `import { Button } from "@/components/Botton"`).
+- **Absolute Imports**: Use `@/` alias for `src/` (e.g., `import { Panel } from "@/components/Panel"`).
 
 ### Formatting
 
 - **Line Length**: Max 100 characters.
-- **Quotes**: Double quotes for strings (consistency with Prettier/ESLint).
+- **Quotes**: Double quotes for strings (no formatter or linter is configured; match the existing code).
 - **Semicolons**: Always use semicolons.
 
 ### Git & Build
@@ -95,7 +95,3 @@ This is a personal portfolio website built with a modern React stack. It is a st
 2.  **Respect Data Structure**: When adding new portfolio items, update the corresponding `data.ts` file and ensure it matches the `type` definition in `src/types/`.
 3.  **UI Consistency**: When creating new components, check `tailwind.config.ts` and `globals.css` to use existing color variables and font families (`font-inter`).
 4.  **No "Any"**: If you encounter a typing difficulty, solve it with proper generics or utility types, not `any`.
-
----
-
-_Created by Agent on 2025-12-16 based on .cursor/rules and repository analysis._
